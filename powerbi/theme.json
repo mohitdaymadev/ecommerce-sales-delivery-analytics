@@ -1,0 +1,14 @@
+{
+  "name": "Navy Analytics",
+  "dataColors": [
+    "#2563a8",
+    "#d1495b",
+    "#0f2a43",
+    "#66a5ad",
+    "#f2a541",
+    "#7a7d85"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0f2a43",
+  "tableAccent": "#0f2a43"
+}

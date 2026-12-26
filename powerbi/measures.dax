@@ -1,0 +1,20 @@
+Orders = COUNTROWS ( fact_orders )
+Revenue = SUM ( fact_orders[revenue] )
+Item Revenue = SUM ( fact_items[price] )   -- use for category visuals
+Avg Order Value = DIVIDE ( [Revenue], [Orders] )
+Customers = DISTINCTCOUNT ( fact_orders[customer_key] )
+Repeat Customers =
+    COUNTROWS ( FILTER ( VALUES ( fact_orders[customer_key] ), CALCULATE ( COUNTROWS ( fact_orders ) ) > 1 ) )
+Repeat Rate = DIVIDE ( [Repeat Customers], [Customers] )
+Late % = AVERAGE ( fact_orders[is_late] )
+Avg Delivery Days = AVERAGE ( fact_orders[delivery_days] )
+Avg Review = AVERAGE ( fact_orders[review_score] )
+Low Review % =
+    VAR Rated = FILTER ( fact_orders, NOT ISBLANK ( fact_orders[review_score] ) )
+    RETURN DIVIDE ( COUNTROWS ( FILTER ( Rated, fact_orders[review_score] <= 2 ) ), COUNTROWS ( Rated ) )
+Revenue PM = CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+MoM Growth % = DIVIDE ( [Revenue] - [Revenue PM], [Revenue PM] )
+
+-- Calculated COLUMN on fact_orders (not a measure):
+Delivery Status =
+    IF ( ISBLANK ( fact_orders[is_late] ), BLANK (), IF ( fact_orders[is_late] = 1, "Late", "On time" ) )
